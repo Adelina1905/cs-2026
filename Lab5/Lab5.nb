@@ -1,0 +1,179 @@
+Notebook[{Cell[
+BoxData[" "],"Input",ExpressionUUID -> "01990b8d-ab4a-49b3-a943-9f2450a9c278"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[{"Laboratory"," ","work"," ",RowBox[
+{"no","."," ","5"}]}]," ","-"," ",RowBox[{"Public"," ","key"," ","cryptography"}]}],"\n","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"Wolfram"," ","Language"," ","code"," ","for"," ","tasks"," ","2.1"," ",RowBox[
+{"(","RSA",")"}]}],","," ",RowBox[{"2.2"," ",RowBox[{"(","ElGamal",")"}]}],","," ",RowBox[
+{"3"," ",RowBox[{"(",RowBox[{"Diffie","-","Hellman"}],")"}]}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"Part"," ","A"," ","of"," ","every"," ","task"," ","generates"," ","new"," ","random"," ","values"}],";"," ",RowBox[
+{"part"," ","B"," ","fixes"," ","the"," ","values"}]}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[
+{"that"," ","appear"," ","in"," ","the"," ","report"," ","so"," ","that"," ","every"," ","result"," ","can"," ","be"," ","checked"," ",RowBox[
+{"again","."}]}],"\n","*)"}],"\n",RowBox[{"(*"," ",RowBox[{RowBox[{"--",RowBox[{"--",RowBox[
+{"--",RowBox[{"--",RowBox[{"--"," ",RowBox[{"Message",":"," ","\"Temciuc Adelina\""}]}]}]}]}]}]," ","->"," ",RowBox[
+{RowBox[{"ASCII"," ","hex"}]," ","->"," ",RowBox[{RowBox[{RowBox[{RowBox[{RowBox[
+{"decimal"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[{RowBox[
+{"msg"," ","="," ","\"Temciuc Adelina\""}],";"}]}],"\n",RowBox[{"hex"," ","="," ",RowBox[
+{"StringJoin","[",RowBox[{"IntegerString","[",RowBox[{RowBox[{"ToCharacterCode","[",RowBox[
+{"msg",","," ","\"ASCII\""}],"]"}],","," ","16",","," ","2"}],"]"}],"]"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"54656","D63697563204164656C696E61"}]," ","*)"}],"\n",RowBox[
+{"m"," ","="," ",RowBox[{"FromDigits","[",RowBox[{"hex",","," ","16"}],"]"}]}]}],"\n",RowBox[
+{RowBox[{"(*","\n","438210126123115923125284242631257697"," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[
+{"--"," ","Task"}]}]}]}]}]," ",RowBox[{"2.1","."," ","RSA"}]}],","," ",RowBox[{"n"," ","of"," ","2048"," ",RowBox[
+{RowBox[{RowBox[{RowBox[{RowBox[{"bits"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{"A","."," ","generation"}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[
+{RowBox[{"p"," ","="," ",RowBox[{"RandomPrime","[",RowBox[{"{",RowBox[{RowBox[{"2","^","1023"}],","," ",RowBox[
+{"2","^","1024"}]}],"}"}],"]"}]}],";"," ",RowBox[{"q"," ","="," ",RowBox[{"RandomPrime","[",RowBox[
+{"{",RowBox[{RowBox[{"2","^","1023"}],","," ",RowBox[{"2","^","1024"}]}],"}"}],"]"}]}],";"}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"B","."," ","values"}]," ","used"," ","in"," ","the"," ","report"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"p"," ","="," ",RowBox[{"14408877770253347648","\[Ellipsis]8807108057"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"q"," ","="," ",RowBox[{"11931632650727023386","\[Ellipsis]8113904773"}]}],";"}],"\n",RowBox[
+{RowBox[{"n"," ","="," ",RowBox[{"p"," ","q"}]}],";"}],"\n",RowBox[{"IntegerLength","[",RowBox[
+{"n",","," ","2"}],"]"}],"\n",RowBox[{RowBox[{"(*"," ",RowBox[{"2048"," ","bits"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"phi"," ","="," ",RowBox[{RowBox[{"(",RowBox[{"p"," ","-"," ","1"}],")"}]," ",RowBox[
+{"(",RowBox[{"q"," ","-"," ","1"}],")"}]}]}],";"}]}],"\n",RowBox[{RowBox[{"e"," ","="," ","65537"}],";"}],"\n",RowBox[
+{"GCD","[",RowBox[{"e",","," ","phi"}],"]"}],"\n",RowBox[{RowBox[{"(*"," ","1"," ","*)"}],"\n",RowBox[
+{RowBox[{"d"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"e",","," ",RowBox[{"-","1"}],","," ","phi"}],"]"}]}],";"}]}],"\n",RowBox[
+{"Mod","[",RowBox[{RowBox[{"e"," ","d"}],","," ","phi"}],"]"}],"\n",RowBox[{RowBox[
+{"(*"," ","1"," ","*)"}],"\n",RowBox[{"c"," ","="," ",RowBox[{"PowerMod","[",RowBox[
+{"m",","," ","e",","," ","n"}],"]"}]}]}],"\n",RowBox[{RowBox[{"(*"," ","encryption"," ","*)"}],"\n",RowBox[
+{"mDec"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"c",","," ","d",","," ","n"}],"]"}]}]}],"\n",RowBox[
+{RowBox[{"(*"," ","decryption"," ","*)"}],"\n",RowBox[{"FromCharacterCode","[",RowBox[
+{"IntegerDigits","[",RowBox[{"mDec",","," ","256"}],"]"}],"]"}]}],"\n",RowBox[{RowBox[
+{"(*"," ","\"Temciuc Adelina\""," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[{RowBox[{"--",RowBox[
+{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--"," ","Task"}]}]}]}]}]," ",RowBox[{"2.2","."," ",RowBox[
+{RowBox[{RowBox[{RowBox[{RowBox[{"ElGamal"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"P"," ","="," ",RowBox[{"32317006071311007300","\[Ellipsis]2839127039"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"g"," ","="," ","2"}],";"}],"\n",RowBox[{"IntegerLength","[",RowBox[{"P",","," ","2"}],"]"}],"\n",RowBox[
+{RowBox[{"(*"," ","2048"," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[{RowBox[{RowBox[
+{"A","."," ",RowBox[{"generation",":"," ","x"}]}]," ","="," ",RowBox[{"RandomInteger","[",RowBox[
+{"{",RowBox[{"2",","," ",RowBox[{"P"," ","-"," ","2"}]}],"}"}],"]"}]}],";"," ",RowBox[
+{"k"," ","="," ",RowBox[{"RandomInteger","[",RowBox[{"{",RowBox[{"2",","," ",RowBox[
+{"P"," ","-"," ","2"}]}],"}"}],"]"}]}],";"}]," ","*)"}],"\n",RowBox[{RowBox[{"x"," ","="," ",RowBox[
+{"23841545554473878634","\[Ellipsis]0537657657"}]}],";"}]}],"\n",RowBox[{RowBox[{"y"," ","="," ",RowBox[
+{"PowerMod","[",RowBox[{"g",","," ","x",","," ","P"}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"(*"," ",RowBox[{"public"," ","key"," ","of"," ","Bob"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"k"," ","="," ",RowBox[{"80228597786918759001","\[Ellipsis]4266125759"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"c1"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"g",","," ","k",","," ","P"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"c2"," ","="," ",RowBox[{"Mod","[",RowBox[{RowBox[{"m"," ",RowBox[{"PowerMod","[",RowBox[
+{"y",","," ","k",","," ","P"}],"]"}]}],","," ","P"}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"(*"," ",RowBox[{"ciphertext"," ",RowBox[{"(",RowBox[{"c1",","," ","c2"}],")"}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"s"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"c1",","," ","x",","," ","P"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"shared"," ","value"," ",RowBox[{"g","^",RowBox[{"(",RowBox[
+{"k"," ","x"}],")"}]}]}]," ","*)"}],"\n",RowBox[{"mDec2"," ","="," ",RowBox[{"Mod","[",RowBox[
+{RowBox[{"c2"," ",RowBox[{"PowerMod","[",RowBox[{"s",","," ",RowBox[{"-","1"}],","," ","P"}],"]"}]}],","," ","P"}],"]"}]}]}],"\n",RowBox[
+{RowBox[{"FromCharacterCode","[",RowBox[{"IntegerDigits","[",RowBox[{"mDec2",","," ","256"}],"]"}],"]"}]," ",RowBox[
+{"(*"," ","\"Temciuc Adelina\""," ","*)"}]}],"\n",RowBox[{RowBox[{"(*"," ",RowBox[
+{RowBox[{RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--"," ","Task"}]}]}]}]}]," ","3."," ","Diffie"}],"-","Hellman"}],","," ",RowBox[
+{"AES","-",RowBox[{"256"," ",RowBox[{RowBox[{RowBox[{RowBox[{RowBox[{"key"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{"A","."," ",RowBox[{"generation",":"," ","a"}]}]," ","="," ",RowBox[
+{"RandomInteger","[",RowBox[{"{",RowBox[{"2",","," ",RowBox[{"P"," ","-"," ","2"}]}],"}"}],"]"}]}],";"," ",RowBox[
+{"b"," ","="," ",RowBox[{"RandomInteger","[",RowBox[{"{",RowBox[{"2",","," ",RowBox[
+{"P"," ","-"," ","2"}]}],"}"}],"]"}]}],";"}]," ","*)"}],"\n",RowBox[{RowBox[{"a"," ","="," ",RowBox[
+{"10736950766565255647","\[Ellipsis]6261199872"}]}],";"}]}],"\n",RowBox[{RowBox[{"b"," ","="," ",RowBox[
+{"91239347533248033366","\[Ellipsis]1330643788"}]}],";"}],"\n",RowBox[{RowBox[{"A"," ","="," ",RowBox[
+{"PowerMod","[",RowBox[{"g",","," ","a",","," ","P"}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"(*"," ",RowBox[{"Alice"," ","->"," ","Bob"}]," ","*)"}],"\n",RowBox[{RowBox[{"B"," ","="," ",RowBox[
+{"PowerMod","[",RowBox[{"g",","," ","b",","," ","P"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"Bob"," ","->"," ","Alice"}]," ","*)"}],"\n",RowBox[{RowBox[
+{"KA"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"B",","," ","a",","," ","P"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"computed"," ","by"," ","Alice"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"KB"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"A",","," ","b",","," ","P"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"computed"," ","by"," ","Bob"}]," ","*)"}],"\n",RowBox[
+{"KA"," ","=="," ","KB"}]}],"\n",RowBox[{RowBox[{"(*"," ","True"," ","*)"}],"\n",RowBox[
+{RowBox[{"key"," ","="," ",RowBox[{"Mod","[",RowBox[{"KA",","," ",RowBox[{"2","^","256"}]}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"(*"," ",RowBox[{"the"," ","256"," ","least"," ","significant"," ","bits"}]," ","*)"}],"\n",RowBox[
+{"IntegerString","[",RowBox[{"key",","," ","16",","," ","64"}],"]"}]}],"\n",RowBox[
+{"(*"," ","a9e3b58db875675709586291f3b7aac4ab0184f2b098c6159b91d195c781b044"," ","*)"}]}],
+"Input",CellLabel -> "In[3]:= ",ExpressionUUID -> "710ed7a9-c16a-4449-8d69-2ce74f6c067a"],Cell[
+BoxData[
+"\"54656d63697563204164656c696e61\"",StandardForm],"Output",CellLabel -> "Out[4]= ",
+ExpressionUUID -> "9ed16ddf-87f5-47cd-ad88-034f7e9b59c8"],Cell[
+BoxData["438210126123115923125284242631257697",
+StandardForm],"Output",CellLabel -> "Out[5]= ",ExpressionUUID -> "05738373-030d-4b17-baf9-0ef6889717a7"],Cell[
+BoxData[
+RowBox[{"IntegerLength","[",RowBox[{RowBox[{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}],",","2"}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[9]= ",ExpressionUUID -> "00bb1b89-4770-426d-953e-3ccfb9888d7d"],Cell[
+BoxData[
+RowBox[{"GCD","[",RowBox[{"65537",",",RowBox[{RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[
+{"11931632650727023386"," ","\[Ellipsis]8113904773"}]}],")"}]," ",RowBox[{"(",RowBox[
+{RowBox[{"-","1"}],"+",RowBox[{"14408877770253347648"," ","\[Ellipsis]8807108057"}]}],")"}]}]}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[12]= ",ExpressionUUID -> "e3f5d976-002c-4391-a5d8-b6b025621207"],Cell[
+BoxData[
+RowBox[{"Mod","[",RowBox[{RowBox[{"65537"," ",RowBox[{"PowerMod","[",RowBox[{"65537",",",RowBox[
+{"-","1"}],",",RowBox[{RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"11931632650727023386"," ","\[Ellipsis]8113904773"}]}],")"}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"14408877770253347648"," ","\[Ellipsis]8807108057"}]}],")"}]}]}],"]"}]}],",",RowBox[
+{RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"11931632650727023386"," ","\[Ellipsis]8113904773"}]}],")"}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"14408877770253347648"," ","\[Ellipsis]8807108057"}]}],")"}]}]}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[14]= ",ExpressionUUID -> "703b079c-f2d7-4cfe-bf5c-d1c13796719a"],Cell[
+BoxData[
+RowBox[{"PowerMod","[",RowBox[{"438210126123115923125284242631257697",",","65537",",",RowBox[
+{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}]}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[15]= ",ExpressionUUID -> "d4637874-bad7-47dd-8663-144824c00622"],Cell[
+BoxData[
+RowBox[{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{"438210126123115923125284242631257697",",","65537",",",RowBox[
+{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}]}],"]"}],",",RowBox[
+{"PowerMod","[",RowBox[{"65537",",",RowBox[{"-","1"}],",",RowBox[{RowBox[{"(",RowBox[
+{RowBox[{"-","1"}],"+",RowBox[{"11931632650727023386"," ","\[Ellipsis]8113904773"}]}],")"}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"14408877770253347648"," ","\[Ellipsis]8807108057"}]}],")"}]}]}],"]"}],",",RowBox[
+{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}]}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[16]= ",ExpressionUUID -> "4e02c227-3332-498f-b307-3c88dc50c6f4"]},
+Open],ExpressionUUID -> "d3990dab-e54e-45cf-bca9-1a53b8212774"],Cell[
+BoxData[TemplateBox[
+{"FromCharacterCode","intnm","\"Non-negative machine-sized integer expected at position \\!\\(\\*TagBox[\\\"1\\\", Short[#1, 5] & ]\\) in \\!\\(\\*TagBox[RowBox[{\\\"FromCharacterCode\\\", \\\"[\\\", RowBox[{\\\"IntegerDigits\\\", \\\"[\\\", RowBox[{RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{\\\"438210126123115923125284242631257697\\\", \\\",\\\", \\\"65537\\\", \\\",\\\", RowBox[{\\\"171921436463889632673667226084884096128\\\", \\\" \\\", \\\"\[Ellipsis]8113904773\\\", \\\" \\\", \\\"\[Ellipsis]8807108057\\\"}]}], \\\"]\\\"}], \\\",\\\", RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{\\\"65537\\\", \\\",\\\", RowBox[{\\\"-\\\", \\\"1\\\"}], \\\",\\\", RowBox[{RowBox[{\\\"(\\\", RowBox[{RowBox[{\\\"-\\\", \\\"1\\\"}], \\\"+\\\", RowBox[{\\\"Times\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"2\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}]}], \\\")\\\"}], \\\" \\\", RowBox[{\\\"(\\\", RowBox[{RowBox[{\\\"-\\\", \\\"1\\\"}], \\\"+\\\", RowBox[{\\\"Times\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"2\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}]}], \\\")\\\"}]}]}], \\\"]\\\"}], \\\",\\\", RowBox[{\\\"171921436463889632673667226084884096128\\\", \\\" \\\", \\\"\[Ellipsis]8113904773\\\", \\\" \\\", \\\"\[Ellipsis]8807108057\\\"}]}], \\\"]\\\"}], \\\",\\\", \\\"256\\\"}], \\\"]\\\"}], \\\"]\\\"}], Short[#1, 5] & ]\\).\"",2,17,1,21718544858325855488,"Local"},
+"MessageTemplate",BaseStyle -> "MSG"],StandardForm],"MSG","Message",ExpressionUUID -> "8c6a5abe-cfdd-461b-b195-b184483724a3"],Cell[
+BoxData[
+RowBox[{"FromCharacterCode","[",RowBox[{"IntegerDigits","[",RowBox[{RowBox[{"PowerMod","[",RowBox[
+{RowBox[{"PowerMod","[",RowBox[{"438210126123115923125284242631257697",",","65537",",",RowBox[
+{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}]}],"]"}],",",RowBox[
+{"PowerMod","[",RowBox[{"65537",",",RowBox[{"-","1"}],",",RowBox[{RowBox[{"(",RowBox[
+{RowBox[{"-","1"}],"+",RowBox[{"11931632650727023386"," ","\[Ellipsis]8113904773"}]}],")"}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"14408877770253347648"," ","\[Ellipsis]8807108057"}]}],")"}]}]}],"]"}],",",RowBox[
+{"171921436463889632673667226084884096128"," ","\[Ellipsis]8113904773"," ","\[Ellipsis]8807108057"}]}],"]"}],",","256"}],"]"}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[17]= ",ExpressionUUID -> "c32d3ae2-2a57-4100-ac53-fc34b5efd49a"],Cell[
+BoxData[
+RowBox[{"IntegerLength","[",RowBox[{RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}],",","2"}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[20]= ",ExpressionUUID -> "cede26fa-2e06-4d82-9303-5675ef9b0fea"],Cell[
+BoxData[
+RowBox[{"Mod","[",RowBox[{RowBox[{RowBox[{"Mod","[",RowBox[{RowBox[{"438210126123115923125284242631257697"," ",RowBox[
+{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{"2",",",RowBox[{"23841545554473878634"," ","\[Ellipsis]0537657657"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"80228597786918759001"," ","\[Ellipsis]4266125759"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]," ",RowBox[
+{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[
+{"2",",",RowBox[{"80228597786918759001"," ","\[Ellipsis]4266125759"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"23841545554473878634"," ","\[Ellipsis]0537657657"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"-","1"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[27]= ",ExpressionUUID -> "b37e525f-d65c-4d96-80b9-2d96ae43f3dd"],Cell[
+BoxData[
+TemplateBox[{"FromCharacterCode","intnm","\"Non-negative machine-sized integer expected at position \\!\\(\\*TagBox[\\\"1\\\", Short[#1, 5] & ]\\) in \\!\\(\\*TagBox[RowBox[{\\\"FromCharacterCode\\\", \\\"[\\\", RowBox[{\\\"IntegerDigits\\\", \\\"[\\\", RowBox[{RowBox[{\\\"Mod\\\", \\\"[\\\", RowBox[{RowBox[{RowBox[{\\\"Mod\\\", \\\"[\\\", RowBox[{RowBox[{\\\"438210126123115923125284242631257697\\\", \\\" \\\", RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"3\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}]}], \\\",\\\", RowBox[{\\\"32317006071311007300\\\", \\\" \\\", \\\"\[Ellipsis]2839127039\\\"}]}], \\\"]\\\"}], \\\" \\\", RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{RowBox[{\\\"PowerMod\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"3\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}], \\\",\\\", RowBox[{\\\"Times\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"2\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}], \\\",\\\", RowBox[{\\\"Times\\\", \\\"[\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"2\\\", \\\"\[RightSkeleton]\\\"}], \\\"]\\\"}]}], \\\"]\\\"}], \\\",\\\", RowBox[{\\\"-\\\", \\\"1\\\"}], \\\",\\\", RowBox[{\\\"32317006071311007300\\\", \\\" \\\", \\\"\[Ellipsis]2839127039\\\"}]}], \\\"]\\\"}]}], \\\",\\\", RowBox[{\\\"32317006071311007300\\\", \\\" \\\", \\\"\[Ellipsis]2839127039\\\"}]}], \\\"]\\\"}], \\\",\\\", \\\"256\\\"}], \\\"]\\\"}], \\\"]\\\"}], Short[#1, 5] & ]\\).\"",2,28,2,21718544858325855488,"Local"},
+"MessageTemplate",BaseStyle -> "MSG"],StandardForm],"MSG","Message",ExpressionUUID -> "6ba5abb3-7ccb-4fc7-9e65-8b6799eb4f2f"],Cell[
+BoxData[
+RowBox[{"FromCharacterCode","[",RowBox[{"IntegerDigits","[",RowBox[{RowBox[{"Mod","[",RowBox[
+{RowBox[{RowBox[{"Mod","[",RowBox[{RowBox[{"438210126123115923125284242631257697"," ",RowBox[
+{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{"2",",",RowBox[{"23841545554473878634"," ","\[Ellipsis]0537657657"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"80228597786918759001"," ","\[Ellipsis]4266125759"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]," ",RowBox[
+{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[
+{"2",",",RowBox[{"80228597786918759001"," ","\[Ellipsis]4266125759"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"23841545554473878634"," ","\[Ellipsis]0537657657"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"-","1"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",","256"}],"]"}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[28]= ",ExpressionUUID -> "ddfa6633-8473-4224-8a20-641f69708880"],Cell[
+BoxData[
+RowBox[{RowBox[{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{"2",",",RowBox[
+{"91239347533248033366"," ","\[Ellipsis]1330643788"}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[
+{"10736950766565255647"," ","\[Ellipsis]6261199872"}],",",RowBox[{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],"\[Equal]",RowBox[
+{"PowerMod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[{"2",",",RowBox[{"10736950766565255647"," ","\[Ellipsis]6261199872"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"91239347533248033366"," ","\[Ellipsis]1330643788"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}]}],StandardForm],"Output",
+CellLabel -> "Out[35]= ",ExpressionUUID -> "43cade73-7bf9-41d7-8d13-13880d02f174"],Cell[
+BoxData[
+RowBox[{"IntegerString","[",RowBox[{RowBox[{"Mod","[",RowBox[{RowBox[{"PowerMod","[",RowBox[
+{RowBox[{"PowerMod","[",RowBox[{"2",",",RowBox[{"91239347533248033366"," ","\[Ellipsis]1330643788"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",",RowBox[{"10736950766565255647"," ","\[Ellipsis]6261199872"}],",",RowBox[
+{"32317006071311007300"," ","\[Ellipsis]2839127039"}]}],"]"}],",","115792089237316195423570985008687907853269984665640564039457584007913129639936"}],"]"}],",","16",",","64"}],"]"}],
+StandardForm],"Output",CellLabel -> "Out[37]= ",ExpressionUUID -> "5bd97c20-0746-4a69-9164-1a29aefab605"]},
+StyleDefinitions -> "Default.nb",FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]

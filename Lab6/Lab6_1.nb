@@ -1,0 +1,109 @@
+Notebook[{Cell[
+BoxData[RowBox[{RowBox[{RowBox[{RowBox[{RowBox[{"(*"," ",RowBox[{RowBox[
+{"Laboratory"," ","work"," ",RowBox[{"no","."," ","6"}]}]," ","-"," ",RowBox[{"Hash"," ","functions"," ","and"," ","digital"," ","signatures"}]}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"Student"," ",RowBox[{"no","."," ","k"}]}]," ","="," ",RowBox[
+{RowBox[{RowBox[{"28"," ","in"," ","the"," ","group"," ","list"}]," ","->"," ","i"}]," ","="," ",RowBox[
+{RowBox[{RowBox[{"(",RowBox[{"28"," ","mod"," ","24"}],")"}]," ","+"," ","1"}]," ","="," ","5"}]}]}],"\n",RowBox[
+{"(*","\n",RowBox[{RowBox[{RowBox[{"Task"," ","2"}],":"," ",RowBox[{"RSA"," ","signature"}]}],",","\n",RowBox[
+{RowBox[{"hash"," ","function"," ",RowBox[{"no","."," ","5"}]," ","of"," ","list"," ","1"}]," ","="," ",RowBox[
+{"MD6","-","256"}]}]}],"\n",RowBox[{"(*","\n",RowBox[{RowBox[{RowBox[{"Task"," ","3"}],":"," ",RowBox[
+{"ElGamal"," ","signature"}]}],","," ",RowBox[{RowBox[{"hash"," ","function"," ",RowBox[
+{"no","."," ","5"}]," ","of"," ","list"," ","2"}]," ","="," ",RowBox[{"MD6","-","128"}]}]}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"Part"," ","A"," ","of"," ","every"," ","task"," ","generates"," ","new"," ","random"," ","values"}],";"," ",RowBox[
+{"part"," ","B"," ","fixes"," ","the"," ","values"}]}],"\n",RowBox[{"(*"," ",RowBox[
+{"that"," ","appear"," ","in"," ","the"," ","report"," ","so"," ","that"," ","every"," ","result"," ","can"," ","be"," ","checked"," ",RowBox[
+{"again","."}]}],"\n","*)"}],"\n","*)"}],"\n","*)"}],"\n","*)"}],"\n","*)"}],"\n","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--"," ","Message"}]}]}]}]}]," ","m"," ","from"," ","laboratory"," ","work"," ",RowBox[
+{"no","."," ",RowBox[{RowBox[{RowBox[{RowBox[{RowBox[{"2"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"m"," ","is"," ","the"," ","whole"," ","plaintext"," ","decrypted"," ","in"," ","laboratory"," ","work"," ",RowBox[
+{"no","."," ","2"}]," ",RowBox[{"(",RowBox[{"variant"," ","V5"}],")"}]}],","}],"\n","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{"exactly"," ","as"," ","it"," ","appears"," ","in"," ","that"," ","report"," ",RowBox[
+{RowBox[{"(",RowBox[{"also"," ","stored"," ","in"," ",RowBox[{"message_lab2",".","txt"}]}],")"}],"."}]}],"\n","*)"}],"\n",RowBox[
+{RowBox[{RowBox[{"msg"," ","="," ","\"Riverbank Publication No. 22, \[Ellipsis] in general conversation and print.\""}],";"}],"\n",RowBox[
+{"(*"," ",RowBox[{"the"," ","whole"," ","text"," ","of"," ","Part"," ","1"}]," ","*)"}],"\n",RowBox[
+{"StringLength","[","msg","]"}],"\n",RowBox[{"(*"," ",RowBox[{"4470"," ","characters"}]," ","*)"}],"\n",RowBox[
+{"Length","[",RowBox[{"ToCharacterCode","[",RowBox[{"msg",","," ","\"UTF-8\""}],"]"}],"]"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"4478"," ","bytes"}],","," ",RowBox[{"the"," ","4"," ","dashes"," ","take"," ","3"," ","bytes"," ","each"}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--"," ","Hash"}]}]}]}]}]," ",RowBox[
+{RowBox[{RowBox[{RowBox[{RowBox[{"values"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{"Wolfram","'"}],"s"," ",RowBox[{"Hash","[","]"}]," ","has"," ","no"," ","MD6"}],","," ",RowBox[
+{"so"," ","the"," ","digests"," ","were"," ","computed"," ","with"," ",RowBox[{"md6",".","py"}]}]}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{RowBox[{"(",RowBox[{"python3"," ",RowBox[{"md6",".","py"}]," ",RowBox[
+{"message_lab2",".","txt"}]}],")"}]," ","and"," ","converted"," ","here"," ","from"," ","hex"," ","to"," ",RowBox[
+{"decimal",".","\n","hHex1"}]}]," ","="," ","\"a1e44357e10a2d7f8a4bcbffe40211547944c6e91baa02bc0adf4ccfecaa95e9\""}],";","\n",RowBox[
+{"hHex2"," ","="," ","\"17a986823af1a21f540fcdc25b302897\""}],";","\n",RowBox[{"h1"," ","="," ",RowBox[
+{RowBox[{RowBox[{"FromDigits","[",RowBox[{"hHex1",","," ","16"}],"]"}],"\n",RowBox[
+{"(*"," ",RowBox[{"73225674538895407664","\[Ellipsis]0274663913"}]," ","*)"}],"\n","h2"}]," ","="," ",RowBox[
+{"FromDigits","[",RowBox[{"hHex2",","," ","16"}],"]"}]}]}]}],"\n",RowBox[{"(*"," ","31452470232935714417651629401608038551"," ","*)"}],"\n","*)"}],"\n","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{"MD6","-","256"}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[{"MD6","-","128"}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{RowBox[{"modified"," ","message"," ",RowBox[{"m","'"}]}]," ",":"," ","\"No. 22\""}]," ","->"," ",RowBox[
+{"\"No. 23\""," ",RowBox[{"(",RowBox[{"one"," ","bit"," ","changed"}],")"}]}]}],","," ",RowBox[
+{"hashed"," ","with"," ",RowBox[{"md6",".","py"}]}]}]," ","*)"}],"\n",RowBox[{RowBox[
+{"msgFake"," ","="," ",RowBox[{"StringReplace","[",RowBox[{"msg",","," ",RowBox[{"\"No. 22\""," ","\[Rule]"," ","\"No. 23\""}],","," ","1"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"hFake1"," ","="," ",RowBox[{"FromDigits","[",RowBox[{"\"04fb2719a6bf90fdfbacc66707502fc58b44eb6ce0765dc7e13d20b3b3d53343\"",","," ","16"}],"]"}]}],";"}],"\n"}],"*)"}],"\n",RowBox[
+{RowBox[{"hFake2"," ","="," ",RowBox[{"FromDigits","[",RowBox[{"\"d9d32d69dac0d7938608cb0341eeb2fd\"",","," ","16"}],"]"}]}],";"}],"\n"}],"*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[
+{"--"," ","Task"}]}]}]}]}]," ","2."," ","RSA"," ","signature"}],","," ",RowBox[{"n"," ","of"," ","3072"," ","bits"}],","," ",RowBox[
+{"MD6","-",RowBox[{RowBox[{RowBox[{RowBox[{RowBox[{"256"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{"A","."," ","generation"}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[
+{RowBox[{"p"," ","="," ",RowBox[{"RandomPrime","[",RowBox[{"{",RowBox[{RowBox[{"2","^","1535"}],","," ",RowBox[
+{"2","^","1536"}]}],"}"}],"]"}]}],";"," ",RowBox[{"q"," ","="," ",RowBox[{"RandomPrime","[",RowBox[
+{"{",RowBox[{RowBox[{"2","^","1535"}],","," ",RowBox[{"2","^","1536"}]}],"}"}],"]"}]}],";"}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"B","."," ","values"}]," ","used"," ","in"," ","the"," ","report"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"p"," ","="," ",RowBox[{"14163110999023117085","\[Ellipsis]9239804263"}]}],";"}],"\n",RowBox[
+{RowBox[{"q"," ","="," ",RowBox[{"23902416344754426209","\[Ellipsis]6050833061"}]}],";"}],"\n",RowBox[
+{"{",RowBox[{RowBox[{"PrimeQ","[","p","]"}],","," ",RowBox[{"PrimeQ","[","q","]"}]}],"}"}],"\n",RowBox[
+{"(*"," ",RowBox[{"{",RowBox[{"True",","," ","True"}],"}"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"n"," ","="," ",RowBox[{"p"," ","q"}]}],";"}],"\n",RowBox[{"IntegerLength","[",RowBox[
+{"n",","," ","2"}],"]"}],"\n",RowBox[{"(*"," ",RowBox[{"3072"," ","bits"}]," ","*)"}],"\n",RowBox[
+{RowBox[{"phi"," ","="," ",RowBox[{RowBox[{"(",RowBox[{"p"," ","-"," ","1"}],")"}]," ",RowBox[
+{"(",RowBox[{"q"," ","-"," ","1"}],")"}]}]}],";"}],"\n",RowBox[{RowBox[{"e"," ","="," ","65537"}],";"}],"\n",RowBox[
+{"GCD","[",RowBox[{"e",","," ","phi"}],"]"}],"\n",RowBox[{"(*"," ","1"," ","*)"}],"\n",RowBox[
+{RowBox[{"d"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"e",","," ",RowBox[{"-","1"}],","," ","phi"}],"]"}]}],";"}],"\n",RowBox[
+{"Mod","[",RowBox[{RowBox[{"e"," ","d"}],","," ","phi"}],"]"}],"\n",RowBox[{"(*"," ","1"," ","*)"}],"\n",RowBox[
+{RowBox[{"s"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"h1",","," ","d",","," ","n"}],"]"}]}],";"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"signature"," ","of"," ",RowBox[{"Alice",":"," ","s"}]}]," ","="," ",RowBox[
+{RowBox[{"h","^","d"}]," ","mod"," ","n"}]}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[
+{"verification"," ","by"," ","Bob"," ","with"," ","the"," ","public"," ","key"," ",RowBox[
+{"(",RowBox[{"e",","," ","n"}],")"}]}]," ","*)"}],"\n",RowBox[{RowBox[{"hVer"," ","="," ",RowBox[
+{"PowerMod","[",RowBox[{"s",","," ","e",","," ","n"}],"]"}]}],";"}],"\n",RowBox[{"hVer"," ","=="," ","h1"}],"\n",RowBox[
+{"(*"," ",RowBox[{"True"," ","->"," ",RowBox[{"the"," ","signature"," ","is"," ","valid"}]}]," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{"the"," ","modified"," ","message"," ",RowBox[{"m","'"}]," ","has"," ","another"," ","hash"}],","," ",RowBox[
+{"the"," ","check"," ","fails"}]}]," ","*)"}],"\n",RowBox[{RowBox[{"PowerMod","[",RowBox[
+{"s",","," ","e",","," ","n"}],"]"}]," ","=="," ","hFake1"}],"\n",RowBox[{"(*"," ","False"," ","*)"}],"\n",RowBox[
+{"(*"," ",RowBox[{RowBox[{RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[{"--",RowBox[
+{"--"," ","Task"}]}]}]}]}]," ","3."," ","ElGamal"," ","signature"}],","," ",RowBox[
+{"MD6","-",RowBox[{RowBox[{RowBox[{RowBox[{RowBox[{"128"," ","--"}],"--"}],"--"}],"--"}],"--"}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"P"," ","="," ",RowBox[{"32317006071311007300","\[Ellipsis]2839127039"}]}],";"}],"\n",RowBox[
+{RowBox[{"g"," ","="," ","2"}],";"}],"\n",RowBox[{"{",RowBox[{RowBox[{"PrimeQ","[","P","]"}],","," ",RowBox[
+{"IntegerLength","[",RowBox[{"P",","," ","2"}],"]"}]}],"}"}],"\n",RowBox[{"(*"," ",RowBox[
+{"{",RowBox[{"True",","," ","2048"}],"}"}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[
+{RowBox[{RowBox[{"A","."," ",RowBox[{"generation",":"," ","x"}]}]," ","="," ",RowBox[
+{"RandomInteger","[",RowBox[{"{",RowBox[{"2",","," ",RowBox[{"P"," ","-"," ","2"}]}],"}"}],"]"}]}],";"}],"\n",RowBox[
+{"(*","\n",RowBox[{RowBox[{"k"," ","="," ",RowBox[{RowBox[{RowBox[{RowBox[{"RandomInteger","[",RowBox[
+{"{",RowBox[{"2",","," ",RowBox[{"P"," ","-"," ","2"}]}],"}"}],"]"}]," ","repeated"," ","until"," ",RowBox[
+{"GCD","[",RowBox[{"k",","," ",RowBox[{"P"," ","-"," ","1"}]}],"]"}]}]," ","=="," ",RowBox[
+{"1","\n",RowBox[{"(*"," ",RowBox[{RowBox[{"B","."," ","values"}]," ","used"," ","in"," ","the"," ","report"}]," ","*)"}],"\n","x"}]}]," ","="," ",RowBox[
+{"25685434239576350501","\[Ellipsis]9949368868"}]}]}],";","\n",RowBox[{"y"," ","="," ",RowBox[
+{"PowerMod","[",RowBox[{"g",","," ","x",","," ","P"}],"]"}]}],";","\n",RowBox[{"(*"," ",RowBox[
+{"public"," ","key"," ","of"," ","Alice"}]," ","*)"}],"\n",RowBox[{"k"," ","="," ",RowBox[
+{"21127984278025521364","\[Ellipsis]3499580333"}]}],";","\n",RowBox[{RowBox[{RowBox[
+{"GCD","[",RowBox[{"k",","," ",RowBox[{"P"," ","-"," ","1"}]}],"]"}],"\n",RowBox[
+{"(*"," ","1"," ","*)"}],"\n","r"}]," ","="," ",RowBox[{"PowerMod","[",RowBox[{"g",","," ","k",","," ","P"}],"]"}]}],";","\n",RowBox[
+{"kInv"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"k",","," ",RowBox[{"-","1"}],","," ",RowBox[
+{"P"," ","-"," ","1"}]}],"]"}]}],";","\n",RowBox[{RowBox[{RowBox[{"Mod","[",RowBox[
+{RowBox[{"k"," ","kInv"}],","," ",RowBox[{"P"," ","-"," ","1"}]}],"]"}],"\n",RowBox[
+{"(*"," ","1"," ","*)"}],"\n","s2"}]," ","="," ",RowBox[{"Mod","[",RowBox[{RowBox[
+{RowBox[{"(",RowBox[{"h2"," ","-"," ",RowBox[{"x"," ","r"}]}],")"}]," ","kInv"}],","," ",RowBox[
+{"P"," ","-"," ","1"}]}],"]"}]}],";","\n",RowBox[{"(*"," ",RowBox[{"signature"," ",RowBox[
+{"(",RowBox[{"r",","," ","s2"}],")"}]}]," ","*)"}],"\n",RowBox[{"(*"," ",RowBox[{RowBox[
+{"verification"," ","by"," ",RowBox[{"Bob",":"," ",RowBox[{"g","^","h"}]}]}]," ","="," ",RowBox[
+{RowBox[{"y","^","r"}]," ",RowBox[{"r","^","s"}]," ",RowBox[{"(",RowBox[{"mod"," ","p"}],")"}]}]}]," ","*)"}],"\n",RowBox[
+{"left"," ","="," ",RowBox[{"PowerMod","[",RowBox[{"g",","," ","h2",","," ","P"}],"]"}]}],";","\n",RowBox[
+{"right"," ","="," ",RowBox[{"Mod","[",RowBox[{RowBox[{RowBox[{"PowerMod","[",RowBox[
+{"y",","," ","r",","," ","P"}],"]"}]," ",RowBox[{"PowerMod","[",RowBox[{"r",","," ","s2",","," ","P"}],"]"}]}],","," ","P"}],"]"}]}],";","\n",RowBox[
+{"left"," ","=="," ",RowBox[{"right","\n",RowBox[{"(*"," ",RowBox[{"True"," ","->"," ",RowBox[
+{"the"," ","signature"," ","is"," ","valid"}]}]," ","*)"}],"\n",RowBox[{"PowerMod","[",RowBox[
+{"g",","," ","hFake2",","," ","P"}],"]"}]}]," ","=="," ","right","\n",RowBox[{"(*"," ","False"," ","*)"}]}]}]}]}]}]],
+"Input",ExpressionUUID -> "89c14dd6-f13a-4d87-bfbb-27d2dd9e7564"]},StyleDefinitions -> "Default.nb",
+FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]
